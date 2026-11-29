@@ -1,137 +1,112 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="single">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slightly Epic Radio Player</title>
-<meta name="description" content="An embeddable internet radio player for the Slightly Epic Radio stations.">
+<title>Slightly Epic Radio — DJ</title>
+<meta name="description" content="Slightly Epic Radio: load stations onto decks, mix them, and record your mix.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%237c6af7%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.5%22 fill=%22white%22/%3E%3Cpath d=%22M16.5 7.5a6.4 6.4 0 0 1 0 9M7.5 16.5a6.4 6.4 0 0 1 0-9%22 stroke=%22white%22 stroke-width=%221.8%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #f7f6fc; --surface: #ffffff; --border: #e1dff0;
-  --text: #1a1726; --text2: #6b6685; --accent: #7c6af7; --code: #f0eef9;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d0d0f; --surface: #141418; --border: #2a2a36;
-    --text: #e8e6f0; --text2: #9994b0; --code: #1c1c22;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0d0d0f; --surface: #141418; --border: #2a2a36;
-  --text: #e8e6f0; --text2: #9994b0; --code: #1c1c22;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Syne', system-ui, sans-serif; line-height: 1.55; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
-h1 { font-size: clamp(28px, 6vw, 40px); font-weight: 800; letter-spacing: -.02em; margin: 0 0 6px; }
-h1 span { color: var(--accent); }
-.lede { color: var(--text2); margin: 0 0 36px; font-size: 17px; }
-h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--text2); margin: 40px 0 12px; }
-iframe { display: block; width: 100%; border: 0; }
-.narrow { max-width: 340px; }
-.demo-row { display: grid; gap: 16px; }
-.snippet { position: relative; background: var(--code); border: 1px solid var(--border); border-radius: 12px; }
-pre { margin: 0; padding: 16px 18px; overflow-x: auto; font: 13px/1.6 'JetBrains Mono', ui-monospace, monospace; white-space: pre; }
-.copy { position: absolute; top: 8px; right: 8px; font: 600 12px 'Syne', sans-serif; padding: 6px 12px; border-radius: 8px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
-.copy:hover { border-color: var(--accent); }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-th { color: var(--text2); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
-code { font: 13px 'JetBrains Mono', ui-monospace, monospace; background: var(--code); padding: 1px 5px; border-radius: 4px; }
-.stations { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.stn { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; font-weight: 600; min-width: 0; }
-.stn img { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; flex: none; }
-.stn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-footer { margin-top: 48px; color: var(--text2); font-size: 13px; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dj.css">
 </head>
 <body>
-<div class="wrap">
-  <h1>Slightly Epic <span>Radio</span></h1>
-  <p class="lede">A small radio player you can drop into any website: pick a station, press play.</p>
+<header class="console">
+  <h1 class="brand">Slightly Epic <span>Radio</span></h1>
 
-  <div class="demo-row">
-    <iframe class="slightly-epic-radio" src="player.html" height="84" title="Slightly Epic Radio player" allow="autoplay; encrypted-media" loading="lazy"></iframe>
-    <iframe class="slightly-epic-radio narrow" src="player.html?theme=dark" height="124" style="color-scheme:dark" title="Slightly Epic Radio player (narrow, dark)" allow="autoplay; encrypted-media" loading="lazy"></iframe>
-    <iframe class="slightly-epic-radio" src="player.html?size=slim&amp;theme=dark&amp;accent=c8a045" height="54" style="color-scheme:dark" title="Slightly Epic Radio player (slim bar)" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+  <div class="mode" role="group" aria-label="Playback mode">
+    <button type="button" data-mode="single" aria-pressed="true" title="Starting a deck stops the one that's playing">1 at a time</button>
+    <button type="button" data-mode="mix" aria-pressed="false" title="Decks play together">Mix</button>
   </div>
 
-  <h2>Embed it</h2>
-  <div class="snippet"><button class="copy" data-target="snip1">Copy</button><pre id="snip1"></pre></div>
-  <p style="color:var(--text2);font-size:14px">Use <code>height="84"</code> for embeds 440px wide or more. Narrower embeds stack the volume slider on its own row, so use <code>height="124"</code>.</p>
+  <div class="master">
+    <label for="master">Master</label>
+    <input id="master" class="fader" type="range" min="0" max="100" step="1" value="80">
+    <div class="vu" id="master-vu" aria-hidden="true"><i></i></div>
+  </div>
 
-  <h2>Auto-height (optional)</h2>
-  <p style="color:var(--text2);font-size:14px;margin-top:0">The player reports its height to the parent page. Add this once if you want the iframe to size itself:</p>
-  <div class="snippet"><button class="copy" data-target="snip2">Copy</button><pre id="snip2">&lt;script&gt;
-addEventListener('message', function (e) {
-  if (!e.data || e.data.type !== 'slightly-epic-radio:height') return;
-  document.querySelectorAll('iframe.slightly-epic-radio').forEach(function (f) {
-    if (f.contentWindow === e.source) f.style.height = e.data.height + 'px';
-  });
-});
-&lt;/script&gt;</pre></div>
+  <div class="rec" id="rec" data-state="idle">
+    <button type="button" class="rec-btn" id="rec-btn" aria-pressed="false" aria-label="Record the mix"><span class="rec-dot"></span><span class="rec-label">Rec</span></button>
+    <span class="rec-time" id="rec-time">00:00</span>
+    <select id="rec-fmt" aria-label="Recording format">
+      <option value="mp3">MP3</option>
+      <option value="wav">WAV</option>
+    </select>
+    <a class="rec-dl" id="rec-dl" hidden>Download</a>
+    <span class="rec-note" id="rec-note" aria-live="polite"></span>
+  </div>
 
-  <h2>Options</h2>
-  <table>
-    <tr><th>Parameter</th><th>Example</th><th>What it does</th></tr>
-    <tr><td><code>default</code></td><td><code>?default=zen-garden</code></td><td>Starting station for <em>first-time</em> visitors, by title (lowercase, dashes) or id. Returning visitors get the station they last listened to.</td></tr>
-    <tr><td><code>station</code></td><td><code>?station=zen-garden</code></td><td>Forces the starting station, even over the visitor's last station.</td></tr>
-    <tr><td><code>size</code></td><td><code>?size=slim</code></td><td>One-row 54px bar for docking along the bottom of every page of a site.</td></tr>
-    <tr><td><code>resume</code></td><td><code>?resume=0</code></td><td>Turns off carrying playback over to the next page (on by default; see below).</td></tr>
-    <tr><td><code>theme</code></td><td><code>?theme=dark</code></td><td><code>light</code>, <code>dark</code> or <code>auto</code> (follows the visitor's system, default).</td></tr>
-    <tr><td><code>accent</code></td><td><code>?accent=ff6a3d</code></td><td>Hex color for the play button, slider and equaliser.</td></tr>
-  </table>
+  <a class="embed-link" href="embed/">Embed on your site ↗</a>
+</header>
 
-  <h2>Multi-page sites</h2>
-  <p style="color:var(--text2);font-size:14px;margin-top:0">If a visitor is listening when they click to another page, the player on the next page picks the same station back up. In Chrome and Edge it resumes on its own after a second or so. Firefox and Safari don't allow automatic sound, so the player keeps the station selected and shows <em>Tap ▶ to keep listening</em>. Pausing before leaving means it stays paused. Only one player plays at a time, so starting it in another tab stops the first.</p>
+<main>
+  <section class="rack" id="rack" aria-label="Decks">
+    <button type="button" class="add-deck" id="add-deck" aria-label="Add a deck">
+      <span class="plus" aria-hidden="true">+</span>
+      <span class="add-text">Add deck</span>
+    </button>
+  </section>
 
-  <h2>Stations</h2>
-  <div class="stations" id="stations"></div>
+  <section class="xfader mix-only" aria-label="Crossfader">
+    <span class="xf-side">A</span>
+    <input id="xfade" type="range" min="0" max="100" step="1" value="50" aria-label="Crossfader, A to B">
+    <span class="xf-side">B</span>
+    <button type="button" class="xf-center" id="xf-center" title="Center the crossfader">Center</button>
+  </section>
 
-  <footer>Also on Android and Roku. Stations are managed with the Slightly Epic Radio Station Manager.</footer>
-</div>
-<script>
-addEventListener('message', function (e) {
-  if (!e.data || e.data.type !== 'slightly-epic-radio:height') return;
-  document.querySelectorAll('iframe.slightly-epic-radio').forEach(function (f) {
-    if (f.contentWindow === e.source) f.style.height = e.data.height + 'px';
-  });
-});
-(function () {
-  var base = location.href.replace(/[?#].*$/, '').replace(/index\.html$/, '');
-  document.getElementById('snip1').textContent =
-    '<iframe class="slightly-epic-radio"\n' +
-    '        src="' + base + 'player.html"\n' +
-    '        width="100%" height="84" style="border:0;max-width:560px"\n' +
-    '        title="Slightly Epic Radio" allow="autoplay; encrypted-media"></iframe>';
+  <p class="hint" id="hint">Loading stations…</p>
+</main>
 
-  document.querySelectorAll('.copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = document.getElementById(btn.dataset.target).textContent;
-      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-        .then(function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); })
-        .catch(function () { btn.textContent = 'Select & copy'; });
-    });
-  });
+<footer class="foot">Also on Android and Roku · <a href="embed/">Put the player on your website</a></footer>
 
-  fetch('stations.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-    var grid = document.getElementById('stations');
-    (d.stations || []).forEach(function (s) {
-      var el = document.createElement('div'); el.className = 'stn';
-      if (s.logo) { var img = document.createElement('img'); img.src = s.logo; img.alt = ''; img.loading = 'lazy'; el.appendChild(img); }
-      var t = document.createElement('span'); t.textContent = s.title; el.appendChild(t);
-      grid.appendChild(el);
-    });
-  }).catch(function () {});
-})();
-</script>
+<template id="deck-tpl">
+  <article class="deck" data-state="idle">
+    <header class="deck-head">
+      <span class="led" aria-hidden="true"></span>
+      <span class="deck-label">Deck <b class="deck-num">1</b></span>
+      <button type="button" class="x" aria-label="Remove deck">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <div class="platter" aria-hidden="true">
+      <div class="vinyl">
+        <div class="label"><img class="label-img" alt="" hidden></div>
+      </div>
+      <div class="tonearm"><i></i></div>
+    </div>
+
+    <div class="select-wrap">
+      <select class="station" aria-label="Station"></select>
+      <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="lcd" aria-live="polite"><div class="lcd-track"><span class="lcd-text"></span></div></div>
+
+    <div class="transport">
+      <button type="button" class="play" aria-label="Play" aria-pressed="false">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+        <svg class="i-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="38 60" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="pad mute" aria-pressed="false" title="Mute (keeps the stream running)">M</button>
+      <button type="button" class="pad solo mix-only" aria-pressed="false" title="Solo: hear only soloed decks">S</button>
+      <div class="assign mix-only" role="group" aria-label="Crossfader side">
+        <button type="button" data-assign="A" aria-pressed="false" title="Crossfader side A">A</button>
+        <button type="button" data-assign="thru" aria-pressed="true" title="Not on the crossfader">·</button>
+        <button type="button" data-assign="B" aria-pressed="false" title="Crossfader side B">B</button>
+      </div>
+    </div>
+
+    <div class="fader-row">
+      <input class="fader deck-vol" type="range" min="0" max="100" step="1" value="80" aria-label="Deck volume">
+      <div class="vu" aria-hidden="true"><i></i></div>
+    </div>
+  </article>
+</template>
+
+<script src="config.js"></script>
+<script src="dj.js"></script>
 </body>
 </html>
